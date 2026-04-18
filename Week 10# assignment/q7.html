@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Table</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 400px;
+            margin: 20px auto;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        th {
+            background-color: #2c8ca0;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        .row-even {
+            background-color: #e0e0e0;
+        }
+
+        .row-odd {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    document.write("<table border='1'>");
+
+    document.write("<tr>");
+    document.write("<th>S.N.</th><th>Name</th><th>Image</th>");
+    document.write("</tr>");
+
+    for (var i = 1; i <= 4; i++) {
+
+        if (i % 2 == 0) {
+            document.write("<tr class='row-even'>");
+        } else {
+            document.write("<tr class='row-odd'>");
+        }
+
+        document.write("<td>" + i + "</td>");
+        document.write("<td>Name " + i + "</td>");
+        document.write("<td>" + i + ".jpg</td>");
+        document.write("</tr>");
+    }
+
+    document.write("</table>");
+</script>
+
+</body>
+</html>

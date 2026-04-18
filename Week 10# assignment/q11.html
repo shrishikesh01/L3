@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add and Display Array</title>
+</head>
+<body>
+    <h1>Add Items to Array</h1>
+    
+    <input type="text" id="text1" placeholder="Enter item">
+    <br><br>
+
+    <button onclick="addItem()">Add</button>
+    <button onclick="displayArray()">Display</button>
+    
+    <div id="Result"></div>
+
+    <script>
+        let items = [];
+
+        function addItem() {
+            let value = document.getElementById("text1").value;
+
+            if (value !== "") {
+                items.push(value);
+                alert("Element: " + value + " added at index " + (items.length - 1));
+                document.getElementById("text1").value = "";
+            }
+        }
+
+        function displayArray() {
+            let output = "<hr/>";
+            
+            items.forEach(function(item, index) {
+                output += "Element " + index + " = " + item + "<br/>";
+            });
+
+            document.getElementById("Result").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
